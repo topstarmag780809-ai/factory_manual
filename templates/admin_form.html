@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>데이터 편집</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light py-5">
+    <div class="container card shadow p-4" style="max-width: 600px;">
+        <h3 class="mb-4">정보 편집</h3>
+        <form method="POST" enctype="multipart/form-data">
+            {% if type == 'function' %}
+                <div class="mb-3"><label class="form-label">기능 제목</label><input type="text" name="title" class="form-control" value="{{ func.title if func else '' }}" required></div>
+                <div class="mb-3"><label class="form-label">에러 코드</label><input type="text" name="error_code" class="form-control" value="{{ func.error_code if func else '' }}"></div>
+                <div class="mb-3"><label class="form-label">가이드 설명</label><textarea name="guide_text" class="form-control" rows="3">{{ func.guide_text if func else '' }}</textarea></div>
+                <div class="mb-3"><label class="form-label">영상 업로드 (MP4)</label><input type="file" name="video_file" class="form-control" accept="video/mp4"></div>
+            {% else %}
+                <div class="mb-3"><label class="form-label">기종명</label><input type="text" name="name" class="form-control" value="{{ model.name if model else '' }}" required></div>
+                <div class="mb-3"><label class="form-label">기능 선택</label><div class="border rounded p-3" style="max-height: 200px; overflow-y: auto;">
+                    {% for f in all_funcs %}<div class="form-check"><input class="form-check-input" type="checkbox" name="functions" value="{{ f.id }}" id="f{{ f.id }}" {% if model and f in model.functions %}checked{% endif %}><label class="form-check-label" for="f{{ f.id }}">{{ f.title }}</label></div>{% endfor %}
+                </div></div>
+            {% endif %}
+            <div class="mt-4"><button type="submit" class="btn btn-primary">저장</button><a href="/admin" class="btn btn-secondary">취소</a></div>
+        </form>
+    </div>
+</body>
+</html>

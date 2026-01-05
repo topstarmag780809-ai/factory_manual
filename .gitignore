@@ -1,0 +1,5 @@
+﻿static/files/
+static/videos/
+manual.db
+__pycache__/
+*.pyc

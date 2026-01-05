@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-secondary vh-100 d-flex align-items-center px-3">
+    <div class="card mx-auto p-4 shadow border-0" style="max-width: 400px; width: 100%; border-radius: 20px;">
+        <h4 class="text-center mb-4 fw-bold">관리자 로그인</h4>
+        <form method="POST">
+            <div class="mb-3"><input type="text" name="username" class="form-control py-2" placeholder="아이디" required></div>
+            <div class="mb-4"><input type="password" name="password" class="form-control py-2" placeholder="비밀번호" required></div>
+            <button class="btn btn-primary w-100 py-2 fw-bold">로그인</button>
+        </form>
+        <div class="text-center mt-3"><a href="/" class="small text-muted text-decoration-none">← 홈으로 이동</a></div>
+    </div>
+</body>
+</html>
